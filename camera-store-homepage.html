@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>APERTURE — Professional Camera Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & TOKENS ───────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --black:#0a0a0a;
+  --dark:#111212;
+  --dark2:#1a1b1b;
+  --dark3:#252626;
+  --border:#2e2f2f;
+  --amber:#f5a623;
+  --amber2:#ffc35a;
+  --amber-dim:#f5a62330;
+  --white:#f4f2ee;
+  --gray:#8a8a85;
+  --gray2:#5a5a55;
+  --red:#e03b2f;
+  --nav-h:64px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:default;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+
+/* ── CUSTOM SCROLLBAR ─────────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--amber)}
+
+/* ── TECHNICAL GRID OVERLAY ───────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(245,166,35,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,166,35,.03) 1px, transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── TOPBAR ───────────────────────────────────────── */
+.topbar{
+  background:var(--amber);
+  color:var(--black);
+  text-align:center;
+  padding:7px 24px;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  font-weight:500;
+  position:relative;z-index:100;
+}
+
+/* ── NAVBAR ───────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:999;
+  height:var(--nav-h);
+  background:rgba(10,10,10,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;letter-spacing:4px;
+  color:var(--white);
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-icon{
+  width:32px;height:32px;
+  border:2px solid var(--amber);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.nav-logo-icon::after{
+  content:'';
+  width:10px;height:10px;
+  background:var(--amber);border-radius:50%;
+}
+.nav-logo span{color:var(--amber)}
+
+/* ── NAV LINKS + MEGA MENU ────────────────────────── */
+.nav-links{
+  display:flex;align-items:center;list-style:none;height:100%;gap:2px;
+}
+.nav-item{position:relative;height:100%;display:flex;align-items:center}
+.nav-link{
+  display:flex;align-items:center;gap:5px;
+  height:100%;padding:0 18px;
+  font-size:12px;font-weight:500;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--gray);
+  transition:color .2s;white-space:nowrap;
+  font-family:'DM Mono',monospace;
+}
+.nav-link:hover{color:var(--amber)}
+.nav-link svg{transition:transform .3s var(--ease);width:10px;height:10px}
+.nav-item:hover .nav-link svg{transform:rotate(180deg)}
+
+/* indicator bar */
+.nav-item::after{
+  content:'';position:absolute;bottom:0;left:18px;right:18px;
+  height:2px;background:var(--amber);
+  transform:scaleX(0);transition:transform .25s var(--ease);
+  transform-origin:left;
+}
+.nav-item:hover::after{transform:scaleX(1)}
+
+/* MEGA MENU */
+.mega{
+  position:absolute;top:calc(var(--nav-h));left:50%;
+  transform:translateX(-50%) translateY(10px);
+  width:700px;
+  background:var(--dark2);
+  border:1px solid var(--border);
+  border-top:2px solid var(--amber);
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s;
+  box-shadow:0 32px 64px rgba(0,0,0,.6);
+}
+.nav-item:hover .mega{
+  opacity:1;visibility:visible;pointer-events:all;
+  transform:translateX(-50%) translateY(0);
+}
+.mega-col{padding:24px 22px;border-right:1px solid var(--border)}
+.mega-col:last-child{border-right:none;background:var(--dark3)}
+.mega-col-hd{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+.mega-col a{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 0;font-size:13px;color:var(--gray);
+  transition:color .15s,padding-left .2s;
+  border-bottom:1px solid transparent;
+}
+.mega-col a:hover{color:var(--white);padding-left:8px}
+.mega-col a svg{opacity:.4;flex-shrink:0;transition:opacity .15s}
+.mega-col a:hover svg{opacity:1}
+.mega-deal{
+  background:var(--amber-dim);
+  border:1px solid var(--amber);
+  border-radius:2px;padding:14px;
+  margin-top:10px;
+  display:flex;align-items:center;gap:10px;
+  transition:background .2s;
+}
+.mega-deal:hover{background:rgba(245,166,35,.15)!important;padding-left:14px!important}
+.mega-deal-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--amber);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:var(--black);
+}
+.mega-deal-label{font-size:12px;color:var(--white);font-weight:500;line-height:1.3}
+.mega-deal-sub{font-size:10px;color:var(--amber);font-family:'DM Mono',monospace;letter-spacing:.5px}
+
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-icon{
+  width:38px;height:38px;background:none;border:none;
+  color:var(--gray);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  transition:color .2s,background .2s;position:relative;
+}
+.nav-icon:hover{color:var(--white);background:var(--dark3)}
+.nav-badge{
+  position:absolute;top:4px;right:4px;
+  width:16px;height:16px;
+  background:var(--amber);color:var(--black);
+  border-radius:50%;font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono',monospace;
+}
+.nav-btn{
+  background:var(--amber);color:var(--black);
+  border:none;padding:9px 18px;
+  font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  border-radius:1px;transition:background .2s,transform .15s;
+  margin-left:6px;
+}
+.nav-btn:hover{background:var(--amber2);transform:translateY(-1px)}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:calc(100vh - var(--nav-h) - 32px);
+  overflow:hidden;
+  display:flex;align-items:center;
+  background:var(--black);
+}
+/* background photo via unsplash (camera/lens) */
+.hero-img{
+  position:absolute;right:0;top:0;bottom:0;width:58%;
+  background:url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200&q=80') center/cover no-repeat;
+  clip-path:polygon(12% 0,100% 0,100% 100%,0% 100%);
+}
+.hero-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--black) 0%,rgba(10,10,10,.6) 40%,rgba(10,10,10,.1) 100%);
+}
+/* scan-line effect */
+.hero-scanlines{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px);
+}
+/* corner brackets */
+.hero-bracket{
+  position:absolute;width:40px;height:40px;z-index:3;
+}
+.hero-bracket.tl{top:24px;left:24px;border-top:2px solid var(--amber);border-left:2px solid var(--amber)}
+.hero-bracket.tr{top:24px;right:24px;border-top:2px solid var(--amber);border-right:2px solid var(--amber)}
+.hero-bracket.bl{bottom:24px;left:24px;border-bottom:2px solid var(--amber);border-left:2px solid var(--amber)}
+.hero-bracket.br{bottom:24px;right:24px;border-bottom:2px solid var(--amber);border-right:2px solid var(--amber)}
+
+.hero-content{
+  position:relative;z-index:4;
+  padding:0 80px;max-width:680px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:20px;
+  animation:fadeUp .8s .1s var(--ease) both;
+}
+.hero-eyebrow::before{content:'//';opacity:.5}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,9vw,130px);
+  line-height:.95;letter-spacing:2px;
+  color:var(--white);
+  animation:fadeUp .9s .2s var(--ease) both;
+}
+.hero h1 .accent{
+  color:transparent;
+  -webkit-text-stroke:2px var(--amber);
+}
+.hero-tagline{
+  font-size:16px;font-weight:300;color:var(--gray);
+  line-height:1.75;margin:22px 0 40px;
+  max-width:400px;letter-spacing:.2px;
+  animation:fadeUp .9s .35s var(--ease) both;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:18px;
+  animation:fadeUp .9s .5s var(--ease) both;
+}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--amber);color:var(--black);
+  padding:16px 32px;border:none;
+  font-family:'DM Mono',monospace;font-size:12px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  border-radius:1px;transition:all .25s var(--ease);
+  position:relative;overflow:hidden;
+}
+.btn-hero::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.15);
+  transform:translateX(-100%) skewX(-20deg);
+  transition:transform .4s var(--ease);
+}
+.btn-hero:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(245,166,35,.3)}
+.btn-hero:hover::after{transform:translateX(110%) skewX(-20deg)}
+.btn-hero svg{transition:transform .3s}
+.btn-hero:hover svg{transform:translateX(4px)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--gray);
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  border-bottom:1px solid var(--gray2);padding-bottom:2px;
+  transition:color .2s,border-color .2s;
+}
+.btn-secondary:hover{color:var(--amber);border-color:var(--amber)}
+
+.hero-specs{
+  position:absolute;bottom:36px;left:80px;
+  display:flex;gap:40px;
+  animation:fadeUp .9s .65s var(--ease) both;
+  z-index:4;
+}
+.spec-item{}
+.spec-val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:36px;color:var(--amber);letter-spacing:1px;line-height:1;
+}
+.spec-lbl{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:2px;color:var(--gray2);text-transform:uppercase;
+  margin-top:3px;
+}
+
+/* image label badge */
+.hero-label{
+  position:absolute;right:5%;top:40px;z-index:5;
+  background:var(--black);border:1px solid var(--border);
+  padding:10px 16px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--gray);letter-spacing:1px;text-transform:uppercase;
+  animation:fadeUp .9s .4s var(--ease) both;
+}
+.hero-label span{color:var(--amber);display:block;font-size:14px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;margin-bottom:2px}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── CATEGORY TICKER ─────────────────────────────── */
+.ticker{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--dark2);
+  overflow:hidden;padding:13px 0;
+  position:relative;z-index:1;
+}
+.ticker-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:ticker 22s linear infinite;
+}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:0 32px;
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--gray2);
+}
+.ticker-item::after{content:'✦';color:var(--amber);opacity:.6}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION SHARED ───────────────────────────────── */
+section{position:relative;z-index:1}
+.sec-hd{text-align:center;margin-bottom:52px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:3px;text-transform:uppercase;color:var(--amber);
+  margin-bottom:10px;
+}
+.sec-tag::before,.sec-tag::after{content:'—';opacity:.5}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(38px,5vw,58px);letter-spacing:2px;
+  color:var(--white);line-height:1;
+}
+.sec-sub{
+  font-size:14px;color:var(--gray);font-weight:300;
+  max-width:420px;margin:12px auto 0;line-height:1.8;
+}
+
+/* ── PRODUCT CATEGORIES ───────────────────────────── */
+.categories{padding:88px 48px;background:var(--black)}
+.cat-grid{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr;
+  gap:3px;max-width:1280px;margin:0 auto;
+}
+.cat-card{
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.cat-card:first-child{grid-row:span 1}
+.cat-img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  transition:transform .7s var(--ease);display:block;
+}
+.cat-card:first-child .cat-img{aspect-ratio:3/4}
+.cat-card:hover .cat-img{transform:scale(1.06)}
+.cat-over{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.2) 55%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:28px 26px;
+  transition:background .3s;
+}
+.cat-card:hover .cat-over{
+  background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.35) 65%,rgba(245,166,35,.05) 100%);
+}
+.cat-num{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:2px;color:var(--amber);
+  margin-bottom:6px;opacity:.7;
+}
+.cat-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;letter-spacing:2px;color:var(--white);
+  line-height:1;margin-bottom:5px;
+}
+.cat-card:first-child .cat-name{font-size:44px}
+.cat-count{font-size:12px;color:var(--gray);font-weight:300;margin-bottom:14px}
+.cat-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+.cat-card:hover .cat-cta{opacity:1;transform:translateY(0)}
+/* top amber border on hover */
+.cat-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:3px;background:var(--amber);
+  transform:scaleX(0);transition:transform .35s var(--ease);
+  transform-origin:left;
+}
+.cat-card:hover::after{transform:scaleX(1)}
+
+/* ── FEATURED PRODUCTS ────────────────────────────── */
+.featured{
+  padding:88px 48px;
+  background:var(--dark);
+  border-top:1px solid var(--border);
+}
+.prod-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;max-width:1280px;margin:0 auto;
+}
+.prod-card{
+  background:var(--dark2);
+  position:relative;overflow:hidden;
+  transition:transform .3s var(--ease);cursor:pointer;
+  border:1px solid transparent;
+}
+.prod-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--border);
+  z-index:2;
+  box-shadow:0 20px 48px rgba(0,0,0,.5);
+}
+.prod-img-wrap{
+  aspect-ratio:1/1;overflow:hidden;position:relative;
+  background:var(--dark3);
+  display:flex;align-items:center;justify-content:center;
+}
+.prod-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s var(--ease);
+}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.05)}
+.prod-badge{
+  position:absolute;top:10px;left:10px;
+  font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 9px;
+}
+.badge-new{background:var(--amber);color:var(--black)}
+.badge-hot{background:var(--red);color:#fff}
+.badge-sale{background:var(--dark3);color:var(--amber);border:1px solid var(--amber)}
+.prod-wish{
+  position:absolute;top:10px;right:10px;
+  width:30px;height:30px;
+  background:rgba(10,10,10,.7);border:none;border-radius:50%;
+  color:var(--gray);display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(.7);
+  transition:opacity .25s,transform .25s,color .2s,background .2s;
+}
+.prod-card:hover .prod-wish{opacity:1;transform:scale(1)}
+.prod-wish:hover{color:var(--red);background:rgba(10,10,10,.9)}
+
+.prod-add{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--amber);color:var(--black);
+  border:none;padding:11px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;font-weight:500;
+  transform:translateY(100%);
+  transition:transform .3s var(--ease);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.prod-card:hover .prod-add{transform:translateY(0)}
+.prod-add:hover{background:var(--amber2)}
+
+.prod-info{padding:16px 16px 20px}
+.prod-brand{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:5px;
+}
+.prod-name{
+  font-size:14px;font-weight:500;color:var(--white);
+  line-height:1.4;margin-bottom:10px;
+}
+.prod-row{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);letter-spacing:1px}
+.prod-price-old{font-size:12px;color:var(--gray2);text-decoration:line-through;margin-left:6px}
+.prod-stars{display:flex;gap:2px}
+.star{color:var(--amber);font-size:10px}
+.star.dim{color:var(--dark3)}
+
+.feat-cta{text-align:center;margin-top:48px}
+
+/* ── SEO SECTION ──────────────────────────────────── */
+.seo{
+  padding:88px 48px;
+  background:var(--black);
+  border-top:1px solid var(--border);
+}
+.seo-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.seo-left .sec-tag,.seo-left .sec-title{text-align:left}
+.seo-left .sec-tag::before{display:none}
+.seo-divider{width:48px;height:2px;background:var(--amber);margin:18px 0 24px}
+.seo-body{
+  font-size:14px;color:var(--gray);font-weight:300;
+  line-height:1.9;
+}
+.seo-body p+p{margin-top:14px}
+.seo-body strong{color:var(--white);font-weight:500}
+.seo-perks{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;
+}
+.seo-perk{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px;background:var(--dark2);
+  border-left:2px solid var(--amber);
+}
+.seo-perk-ico{color:var(--amber);flex-shrink:0;margin-top:1px}
+.seo-perk-title{font-size:12px;font-weight:500;color:var(--white);margin-bottom:2px}
+.seo-perk-sub{font-size:11px;color:var(--gray2)}
+
+.seo-right{position:relative}
+.seo-img-main{
+  width:100%;aspect-ratio:4/5;
+  background:url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=80') center/cover;
+  border:1px solid var(--border);position:relative;
+}
+.seo-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.5) 0%,transparent 60%);
+}
+.seo-float{
+  position:absolute;bottom:-20px;right:-20px;
+  background:var(--dark2);border:1px solid var(--border);
+  padding:16px 20px;width:160px;
+}
+.seo-float-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;color:var(--amber);letter-spacing:1px;line-height:1;
+}
+.seo-float-lbl{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:1.5px;color:var(--gray2);text-transform:uppercase;
+  margin-top:4px;line-height:1.4;
+}
+/* corner brackets on image */
+.seo-img-main::before{
+  content:'';
+  position:absolute;top:12px;left:12px;
+  width:24px;height:24px;
+  border-top:1px solid var(--amber);border-left:1px solid var(--amber);
+  z-index:2;
+}
+
+/* ── PROMO BANNER ─────────────────────────────────── */
+.promo{
+  padding:0 48px 88px;
+  background:var(--black);
+}
+.promo-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:480px;overflow:hidden;
+  border:1px solid var(--border);
+  position:relative;
+}
+/* left — dark */
+.promo-left{
+  background:var(--dark2);
+  padding:64px 56px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.promo-left::before{
+  content:'';position:absolute;
+  bottom:-60px;right:-60px;
+  width:240px;height:240px;
+  border:1px solid var(--amber-dim);border-radius:50%;
+}
+.promo-left::after{
+  content:'';position:absolute;
+  bottom:-100px;right:-100px;
+  width:340px;height:340px;
+  border:1px solid var(--amber-dim);border-radius:50%;
+}
+.promo-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:16px;
+}
+.promo-tag::before{content:'▶';font-size:8px}
+.promo-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,5vw,72px);letter-spacing:2px;
+  color:var(--white);line-height:.95;margin-bottom:18px;
+}
+.promo-title em{color:var(--amber);font-style:normal;display:block}
+.promo-desc{
+  font-size:14px;color:var(--gray);font-weight:300;
+  line-height:1.8;max-width:340px;margin-bottom:32px;
+}
+.promo-code-wrap{
+  display:flex;align-items:center;gap:12px;margin-bottom:32px;
+}
+.promo-code-lbl{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:1.5px;color:var(--gray2);text-transform:uppercase;
+}
+.promo-code{
+  font-family:'DM Mono',monospace;font-size:14px;
+  letter-spacing:3px;color:var(--amber);
+  background:var(--amber-dim);
+  border:1px dashed rgba(245,166,35,.4);
+  padding:7px 14px;
+}
+.promo-btns{display:flex;gap:14px;align-items:center}
+.btn-promo{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--amber);color:var(--black);
+  padding:14px 28px;border:none;
+  font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  transition:background .2s,transform .15s;
+}
+.btn-promo:hover{background:var(--amber2);transform:translateY(-1px)}
+.btn-promo-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--gray);
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;
+  border:1px solid var(--border);padding:14px 24px;background:none;
+  transition:border-color .2s,color .2s;
+}
+.btn-promo-ghost:hover{border-color:var(--amber);color:var(--amber)}
+
+/* right — image */
+.promo-right{
+  position:relative;overflow:hidden;
+}
+.promo-right img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s var(--ease);
+}
+.promo-inner:hover .promo-right img{transform:scale(1.04)}
+.promo-right-over{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--dark2) 0%,transparent 30%);
+}
+.promo-badge{
+  position:absolute;top:32px;right:32px;
+  width:100px;height:100px;
+  background:var(--amber);color:var(--black);
+  border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;box-shadow:0 8px 24px rgba(245,166,35,.4);
+}
+.promo-badge-pct{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:34px;letter-spacing:1px;line-height:1;
+}
+.promo-badge-lbl{
+  font-family:'DM Mono',monospace;
+  font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:500;
+  line-height:1.2;
+}
+.promo-timer{
+  position:absolute;bottom:24px;right:24px;
+  display:flex;gap:4px;align-items:center;
+}
+.t-unit{
+  background:rgba(10,10,10,.85);border:1px solid var(--border);
+  padding:8px 12px;text-align:center;min-width:52px;
+}
+.t-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;color:var(--amber);letter-spacing:1px;display:block;line-height:1;
+}
+.t-lbl{
+  font-family:'DM Mono',monospace;font-size:8px;
+  letter-spacing:1px;color:var(--gray2);text-transform:uppercase;
+}
+.t-sep{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;
+  color:var(--amber);align-self:flex-start;margin-top:5px;
+}
+
+/* ── FOOTER ───────────────────────────────────────── */
+footer{
+  background:var(--dark);
+  border-top:1px solid var(--border);
+}
+.footer-top{
+  max-width:1280px;margin:0 auto;
+  padding:64px 48px 56px;
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:40px;
+  border-bottom:1px solid var(--border);
+}
+.footer-brand{}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:4px;color:var(--white);
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.footer-logo .dot{
+  width:26px;height:26px;border:2px solid var(--amber);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.footer-logo .dot::after{content:'';width:8px;height:8px;background:var(--amber);border-radius:50%}
+.footer-logo span{color:var(--amber)}
+.footer-desc{font-size:13px;color:var(--gray2);font-weight:300;line-height:1.8;max-width:220px;margin-bottom:20px}
+.footer-social{display:flex;gap:8px}
+.soc-btn{
+  width:36px;height:36px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gray2);transition:border-color .2s,color .2s,background .2s;
+}
+.soc-btn:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-dim)}
+
+.footer-col h4{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--white);margin-bottom:18px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px}
+.footer-col a{
+  font-size:13px;color:var(--gray2);font-weight:300;
+  transition:color .15s,padding-left .15s;display:inline-block;
+}
+.footer-col a:hover{color:var(--amber);padding-left:5px}
+
+/* newsletter */
+.footer-nl{
+  max-width:1280px;margin:0 auto;
+  padding:40px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:40px;
+  border-bottom:1px solid var(--border);
+}
+.nl-text h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:2px;color:var(--white);margin-bottom:4px;
+}
+.nl-text p{font-size:13px;color:var(--gray2);font-weight:300}
+.nl-form{display:flex;max-width:420px;width:100%}
+.nl-input{
+  flex:1;background:var(--dark3);border:1px solid var(--border);
+  border-right:none;color:var(--white);
+  padding:13px 16px;font-family:'DM Sans',sans-serif;font-size:13px;
+  outline:none;transition:border-color .2s;
+}
+.nl-input::placeholder{color:var(--gray2)}
+.nl-input:focus{border-color:var(--amber)}
+.nl-btn{
+  background:var(--amber);color:var(--black);border:none;
+  padding:13px 20px;
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  transition:background .2s;white-space:nowrap;
+}
+.nl-btn:hover{background:var(--amber2)}
+
+/* footer bottom */
+.footer-bottom{
+  max-width:1280px;margin:0 auto;
+  padding:20px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-copy{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--gray2);letter-spacing:.5px;
+}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--gray2);letter-spacing:.5px;
+  transition:color .15s;
+}
+.footer-legal a:hover{color:var(--amber)}
+.footer-pay{display:flex;gap:6px}
+.pay-chip{
+  background:var(--dark3);border:1px solid var(--border);
+  padding:4px 9px;
+  font-family:'DM Mono',monospace;font-size:9px;
+  color:var(--gray2);letter-spacing:1px;
+}
+
+/* ── SCROLL REVEAL ────────────────────────────────── */
+.reveal{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal:nth-child(2){transition-delay:.1s}
+.reveal:nth-child(3){transition-delay:.2s}
+.reveal:nth-child(4){transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">FREE SHIPPING ON ORDERS OVER $99 &nbsp;|&nbsp; USE CODE: SHOOT15 FOR 15% OFF &nbsp;|&nbsp; EXTENDED RETURNS — 60 DAYS</div>
+
+<!-- ════════════════════════════════════════ NAVBAR ════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"></div>
+    APER<span>TURE</span>
+  </a>
+
+  <ul class="nav-links">
+
+    <!-- CAMERAS -->
+    <li class="nav-item">
+      <a class="nav-link" href="#">
+        Cameras
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg>
+      </a>
+      <div class="mega">
+        <div class="mega-col">
+          <div class="mega-col-hd">By Type</div>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Mirrorless</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>DSLR</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Point & Shoot</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Film Cameras</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Medium Format</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Action Cameras</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-hd">By Brand</div>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Sony Alpha</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Canon EOS</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Nikon Z Series</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Fujifilm X</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Leica</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Panasonic Lumix</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-hd">Featured</div>
+          <a href="#" class="mega-deal">
+            <div class="mega-deal-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div>
+              <div class="mega-deal-label">Sony A7R V</div>
+              <div class="mega-deal-sub">61MP · NEW ARRIVAL</div>
+            </div>
+          </a>
+          <a href="#" class="mega-deal" style="margin-top:8px">
+            <div class="mega-deal-icon" style="background:var(--dark);border:1px solid var(--amber)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div>
+              <div class="mega-deal-label">Canon R8 Kit</div>
+              <div class="mega-deal-sub">SAVE $300 TODAY</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </li>
+
+    <!-- LENSES -->
+    <li class="nav-item">
+      <a class="nav-link" href="#">
+        Lenses
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg>
+      </a>
+      <div class="mega">
+        <div class="mega-col">
+          <div class="mega-col-hd">Focal Length</div>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Wide Angle</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Standard / 50mm</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Portrait 85mm</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Telephoto</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Macro Lenses</a>
+          <a href="#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Zoom Lenses</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-hd">By Brand</div>
+          <a href="#">Sigma Art Series</a>
+          <a href="#">Tamron SP</a>
+          <a href="#">Zeiss Otus</a>
+          <a href="#">Sony G Master</a>
+          <a href="#">Canon L Series</a>
+          <a href="#">Nikon S-Line</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-hd">Popular</div>
+          <a href="#" class="mega-deal">
+            <div class="mega-deal-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <div>
+              <div class="mega-deal-label">Sigma 35mm f/1.4</div>
+              <div class="mega-deal-sub">BEST SELLER</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </li>
+
+    <!-- ACCESSORIES -->
+    <li class="nav-item">
+      <a class="nav-link" href="#">
+        Accessories
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg>
+      </a>
+      <div class="mega">
+        <div class="mega-col">
+          <div class="mega-col-hd">Gear</div>
+          <a href="#">Tripods & Monopods</a>
+          <a href="#">Camera Bags</a>
+          <a href="#">Filters (ND / CPL)</a>
+          <a href="#">Flash & Lighting</a>
+          <a href="#">Remote Triggers</a>
+          <a href="#">Memory Cards</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-hd">Studio</div>
+          <a href="#">Softboxes</a>
+          <a href="#">Backdrops</a>
+          <a href="#">Light Stands</a>
+          <a href="#">Reflectors</a>
+          <a href="#">Umbrellas</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-hd">Offer</div>
+          <a href="#" class="mega-deal">
+            <div class="mega-deal-icon" style="background:var(--red)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            </div>
+            <div>
+              <div class="mega-deal-label">Bundle Deals</div>
+              <div class="mega-deal-sub">UP TO 35% OFF</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </li>
+
+    <li class="nav-item"><a class="nav-link" href="#">New In</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Used Gear</a></li>
+
+    <!-- LEARN -->
+    <li class="nav-item">
+      <a class="nav-link" href="#">
+        Learn
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg>
+      </a>
+      <div class="mega" style="width:500px">
+        <div class="mega-col">
+          <div class="mega-col-hd">Resources</div>
+          <a href="#">Buying Guides</a>
+          <a href="#">Lens Comparison</a>
+          <a href="#">Camera Reviews</a>
+          <a href="#">Photography Tips</a>
+          <a href="#">Video Tutorials</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-hd">Community</div>
+          <a href="#">Forum</a>
+          <a href="#">Photo Gallery</a>
+          <a href="#">Workshops</a>
+          <a href="#">Newsletter</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-hd">Services</div>
+          <a href="#" class="mega-deal">
+            <div class="mega-deal-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div>
+              <div class="mega-deal-label">Expert Advice</div>
+              <div class="mega-deal-sub">FREE CONSULTATION</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </li>
+
+    <li class="nav-item"><a class="nav-link" href="#" style="color:var(--red)">Sale</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="nav-icon" title="Search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-icon" title="Account">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <button class="nav-icon" title="Wishlist">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button class="nav-icon" style="position:relative" title="Cart">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="nav-badge">2</span>
+    </button>
+    <button class="nav-btn">Compare</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════ HERO ════ -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-scanlines"></div>
+  <div class="hero-bracket tl"></div>
+  <div class="hero-bracket tr"></div>
+  <div class="hero-bracket bl"></div>
+  <div class="hero-bracket br"></div>
+
+  <div class="hero-label">
+    <span>Sony A7R V</span>
+    61.0 MP · Full Frame<br>ISO 100–32000
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">New Collection 2026</div>
+    <h1>CAPTURE<br/>EVERY<br/><span class="accent">FRAME</span></h1>
+    <p class="hero-tagline">Professional camera gear for photographers who refuse to compromise. From mirrorless marvels to cinema-grade glass — your perfect shot starts here.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-hero">
+        Shop Now
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#" class="btn-secondary">
+        View Lookbook
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-specs">
+    <div class="spec-item">
+      <div class="spec-val">500+</div>
+      <div class="spec-lbl">Cameras in Stock</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-val">40+</div>
+      <div class="spec-lbl">Top Brands</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-val">24H</div>
+      <div class="spec-lbl">Express Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Sony Alpha</span>
+    <span class="ticker-item">Canon EOS R</span>
+    <span class="ticker-item">Nikon Z Series</span>
+    <span class="ticker-item">Fujifilm X-T5</span>
+    <span class="ticker-item">Leica Q3</span>
+    <span class="ticker-item">Panasonic S5</span>
+    <span class="ticker-item">Sigma Art</span>
+    <span class="ticker-item">Tamron SP</span>
+    <span class="ticker-item">Zeiss Otus</span>
+    <span class="ticker-item">DJI Osmo</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Sony Alpha</span>
+    <span class="ticker-item">Canon EOS R</span>
+    <span class="ticker-item">Nikon Z Series</span>
+    <span class="ticker-item">Fujifilm X-T5</span>
+    <span class="ticker-item">Leica Q3</span>
+    <span class="ticker-item">Panasonic S5</span>
+    <span class="ticker-item">Sigma Art</span>
+    <span class="ticker-item">Tamron SP</span>
+    <span class="ticker-item">Zeiss Otus</span>
+    <span class="ticker-item">DJI Osmo</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ CATEGORIES ════ -->
+<section class="categories">
+  <div class="sec-hd reveal">
+    <div class="sec-tag">Explore</div>
+    <h2 class="sec-title">SHOP BY CATEGORY</h2>
+    <p class="sec-sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curated selections for every level of photographer.</p>
+  </div>
+
+  <div class="cat-grid">
+    <!-- CAT 1 – Cameras -->
+    <div class="cat-card reveal">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=80" alt="Cameras"/>
+      <div class="cat-over">
+        <div class="cat-num">01 / 03</div>
+        <h3 class="cat-name">CAMERAS</h3>
+        <p class="cat-count">284 products available</p>
+        <div class="cat-cta">
+          Browse All
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+    <!-- CAT 2 – Lenses -->
+    <div class="cat-card reveal">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1617005082133-548c4dd27f35?w=600&q=80" alt="Lenses"/>
+      <div class="cat-over">
+        <div class="cat-num">02 / 03</div>
+        <h3 class="cat-name">LENSES</h3>
+        <p class="cat-count">196 products available</p>
+        <div class="cat-cta">
+          Browse All
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+    <!-- CAT 3 – Accessories -->
+    <div class="cat-card reveal">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1542838775-b8e6d4bb50e4?w=600&q=80" alt="Accessories"/>
+      <div class="cat-over">
+        <div class="cat-num">03 / 03</div>
+        <h3 class="cat-name">ACCESSORIES</h3>
+        <p class="cat-count">412 products available</p>
+        <div class="cat-cta">
+          Browse All
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ FEATURED PRODUCTS ════ -->
+<section class="featured">
+  <div class="sec-hd reveal">
+    <div class="sec-tag">Handpicked</div>
+    <h2 class="sec-title">FEATURED GEAR</h2>
+    <p class="sec-sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Top-rated picks curated by our photography experts.</p>
+  </div>
+
+  <div class="prod-grid">
+
+    <!-- PRODUCT 1 -->
+    <div class="prod-card reveal">
+      <div class="prod-img-wrap">
+        <img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=600&q=80" alt="Sony A7 IV"/>
+        <span class="prod-badge badge-new">New</span>
+        <button class="prod-wish">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="prod-add">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Add to Cart
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Sony</div>
+        <div class="prod-name">Alpha A7 IV Mirrorless Body</div>
+        <div class="prod-row">
+          <div>
+            <span class="prod-price">$2,499</span>
+          </div>
+          <div class="prod-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="prod-card reveal">
+      <div class="prod-img-wrap">
+        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80" alt="Canon R6"/>
+        <span class="prod-badge badge-hot">Hot</span>
+        <button class="prod-wish">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="prod-add">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Add to Cart
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Canon</div>
+        <div class="prod-name">EOS R6 Mark II + 24-105mm Kit</div>
+        <div class="prod-row">
+          <div>
+            <span class="prod-price">$3,299</span>
+          </div>
+          <div class="prod-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star dim">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="prod-card reveal">
+      <div class="prod-img-wrap">
+        <img src="https://images.unsplash.com/photo-1617005082133-548c4dd27f35?w=600&q=80" alt="Sigma 35mm"/>
+        <span class="prod-badge badge-sale">−20%</span>
+        <button class="prod-wish">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="prod-add">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Add to Cart
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Sigma</div>
+        <div class="prod-name">35mm f/1.4 Art DG DN Lens</div>
+        <div class="prod-row">
+          <div>
+            <span class="prod-price">$639</span>
+            <span class="prod-price-old">$799</span>
+          </div>
+          <div class="prod-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 4 -->
+    <div class="prod-card reveal">
+      <div class="prod-img-wrap">
+        <img src="https://images.unsplash.com/photo-1564466809058-bf4114d55352?w=600&q=80" alt="Fujifilm X-T5"/>
+        <span class="prod-badge badge-new">New</span>
+        <button class="prod-wish">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="prod-add">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Add to Cart
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Fujifilm</div>
+        <div class="prod-name">X-T5 40.2MP Retro Mirrorless</div>
+        <div class="prod-row">
+          <div>
+            <span class="prod-price">$1,699</span>
+          </div>
+          <div class="prod-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star dim">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="feat-cta reveal">
+    <a href="#" class="btn-hero" style="display:inline-flex">
+      View All Products
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ SEO SECTION ════ -->
+<section class="seo">
+  <div class="seo-inner">
+    <div class="seo-left reveal">
+      <div class="sec-tag">About Aperture</div>
+      <h2 class="sec-title">YOUR TRUSTED<br/>CAMERA EXPERTS</h2>
+      <div class="seo-divider"></div>
+      <div class="seo-body">
+        <p>At <strong>Aperture Camera Store</strong>, we believe every photographer deserves access to professional-grade equipment without compromise. Founded in 2009, we have grown from a single-location specialist shop into one of the most trusted online camera retailers in North America, serving over <strong>200,000 photographers</strong> across all skill levels.</p>
+        <p>Our team of certified photography experts hand-tests every product we stock. Whether you are an enthusiast picking up your first mirrorless body or a seasoned professional hunting for that elusive fast prime, we provide impartial advice, competitive pricing, and service that genuinely understands your craft.</p>
+        <p>We partner directly with <strong>Sony, Canon, Nikon, Fujifilm, Sigma, Tamron</strong> and 35+ leading brands to bring you authentic gear, manufacturer warranties, and exclusive bundle deals you simply will not find elsewhere. Fast shipping, hassle-free returns, and real human support are the cornerstones of everything we do.</p>
+      </div>
+      <div class="seo-perks">
+        <div class="seo-perk">
+          <div class="seo-perk-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><div class="seo-perk-title">Authentic Gear</div><div class="seo-perk-sub">100% manufacturer certified</div></div>
+        </div>
+        <div class="seo-perk">
+          <div class="seo-perk-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div><div class="seo-perk-title">Free Shipping</div><div class="seo-perk-sub">Orders over $99</div></div>
+        </div>
+        <div class="seo-perk">
+          <div class="seo-perk-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div><div class="seo-perk-title">60-Day Returns</div><div class="seo-perk-sub">No questions asked</div></div>
+        </div>
+        <div class="seo-perk">
+          <div class="seo-perk-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="seo-perk-title">24/7 Support</div><div class="seo-perk-sub">Real experts, always on</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seo-right reveal">
+      <div class="seo-img-main">
+        <div class="seo-img-overlay"></div>
+      </div>
+      <div class="seo-float">
+        <div class="seo-float-num">200K+</div>
+        <div class="seo-float-lbl">Photographers Served Since 2009</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ PROMO BANNER ════ -->
+<section class="promo">
+  <div class="promo-inner">
+    <div class="promo-left">
+      <div class="promo-tag">Limited Time Deal</div>
+      <h2 class="promo-title">SPRING<br/><em>SHOOT</em><br/>SALE</h2>
+      <p class="promo-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Upgrade your kit this season with massive savings across our top-selling cameras, lenses, and studio accessories.</p>
+      <div class="promo-code-wrap">
+        <span class="promo-code-lbl">Use code</span>
+        <span class="promo-code">SHOOT25</span>
+      </div>
+      <div class="promo-btns">
+        <a href="#" class="btn-promo">
+          Shop the Sale
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button class="btn-promo-ghost">See All Deals</button>
+      </div>
+    </div>
+
+    <div class="promo-right">
+      <img src="https://images.unsplash.com/photo-1527515545081-5db817172677?w=900&q=80" alt="Promo"/>
+      <div class="promo-right-over"></div>
+      <div class="promo-badge">
+        <div class="promo-badge-pct">25%</div>
+        <div class="promo-badge-lbl">OFF<br/>SITEWIDE</div>
+      </div>
+      <div class="promo-timer">
+        <div class="t-unit">
+          <span class="t-num" id="t-d">03</span>
+          <span class="t-lbl">Days</span>
+        </div>
+        <div class="t-sep">:</div>
+        <div class="t-unit">
+          <span class="t-num" id="t-h">18</span>
+          <span class="t-lbl">Hrs</span>
+        </div>
+        <div class="t-sep">:</div>
+        <div class="t-unit">
+          <span class="t-num" id="t-m">44</span>
+          <span class="t-lbl">Min</span>
+        </div>
+        <div class="t-sep">:</div>
+        <div class="t-unit">
+          <span class="t-num" id="t-s">09</span>
+          <span class="t-lbl">Sec</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ FOOTER ════ -->
+<footer>
+  <div class="footer-top">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="dot"></div>
+        APER<span>TURE</span>
+      </div>
+      <p class="footer-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Professional camera gear for photographers worldwide.</p>
+      <div class="footer-social">
+        <!-- Instagram -->
+        <a href="#" class="soc-btn" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#" class="soc-btn" title="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <!-- YouTube -->
+        <a href="#" class="soc-btn" title="YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20.07 12 20.07 12 20.07s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+        </a>
+        <!-- Twitter/X -->
+        <a href="#" class="soc-btn" title="Twitter">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+        <!-- Pinterest -->
+        <a href="#" class="soc-btn" title="Pinterest">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.14 1.22-5.14s-.31-.63-.31-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.34.67 1.34 1.48 0 .9-.58 2.25-.87 3.5-.25 1.05.52 1.9 1.54 1.9 1.85 0 3.09-2.37 3.09-5.18 0-2.14-1.44-3.74-4.04-3.74-2.94 0-4.78 2.2-4.78 4.65 0 .84.24 1.43.62 1.88.17.2.19.28.13.51-.04.17-.15.57-.18.73-.06.24-.24.33-.44.24-1.24-.51-1.82-1.88-1.82-3.42 0-2.52 2.12-5.53 6.32-5.53 3.38 0 5.61 2.44 5.61 5.06 0 3.46-1.92 6.04-4.75 6.04-.95 0-1.84-.51-2.14-1.09l-.59 2.28c-.2.77-.72 1.73-1.1 2.32.87.26 1.79.4 2.73.4C17.52 22 22 17.52 22 12S17.52 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Shop links -->
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Cameras</a></li>
+        <li><a href="#">Lenses</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Used Gear</a></li>
+        <li><a href="#">Bundle Deals</a></li>
+        <li><a href="#">Sale Items</a></li>
+      </ul>
+    </div>
+
+    <!-- Support links -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Centre</a></li>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns & Refunds</a></li>
+        <li><a href="#">Warranty Info</a></li>
+        <li><a href="#">Repair Services</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Company links -->
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="#">Store Locator</a></li>
+        <li><a href="#">Sustainability</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="footer-nl">
+    <div class="nl-text">
+      <h3>JOIN THE APERTURE COMMUNITY</h3>
+      <p>Get gear drops, exclusive deals and expert photography tips delivered to your inbox.</p>
+    </div>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="Enter your email address"/>
+      <button class="nl-btn">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 APERTURE CAMERA STORE. ALL RIGHTS RESERVED.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Accessibility</a>
+    </div>
+    <div class="footer-pay">
+      <span class="pay-chip">VISA</span>
+      <span class="pay-chip">MC</span>
+      <span class="pay-chip">AMEX</span>
+      <span class="pay-chip">PAYPAL</span>
+      <span class="pay-chip">KLARNA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in') });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── COUNTDOWN TIMER ────────────────────────
+const end = Date.now() + (3*86400 + 18*3600 + 44*60 + 9) * 1000;
+function tick() {
+  const d = Math.max(0, end - Date.now());
+  const days  = Math.floor(d / 86400000);
+  const hours = Math.floor((d % 86400000) / 3600000);
+  const mins  = Math.floor((d % 3600000) / 60000);
+  const secs  = Math.floor((d % 60000) / 1000);
+  document.getElementById('t-d').textContent = String(days).padStart(2,'0');
+  document.getElementById('t-h').textContent = String(hours).padStart(2,'0');
+  document.getElementById('t-m').textContent = String(mins).padStart(2,'0');
+  document.getElementById('t-s').textContent = String(secs).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+// ── NAV SHADOW ─────────────────────────────
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow =
+    window.scrollY > 8 ? '0 4px 24px rgba(0,0,0,.6)' : '';
+});
+</script>
+</body>
+</html>
